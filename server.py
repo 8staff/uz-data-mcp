@@ -18,6 +18,17 @@ DOUBLE = {
     "yo": "ё", "yu": "ю", "ya": "я", "ye": "е",
 }
 
+CYR_TO_LAT = {
+    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e",
+    "ё": "yo", "ж": "j", "з": "z", "и": "i", "й": "y", "к": "k",
+    "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r",
+    "с": "s", "т": "t", "у": "u", "ф": "f", "х": "x", "ц": "s",
+    "ч": "ch", "ш": "sh", "ъ": "'", "ь": "", "э": "e", "ю": "yu",
+    "я": "ya", "ў": "o'", "қ": "q", "ғ": "g'", "ҳ": "h",
+}
+
+CYR_VOWELS = set("аеёиоуўэюя")
+
 
 def latin_to_cyrillic(text: str) -> str:
     for a in "ʻʼ’‘`":
@@ -44,10 +55,32 @@ def latin_to_cyrillic(text: str) -> str:
     return "".join(result)
 
 
+def cyrillic_to_latin(text: str) -> str:
+    result = []
+    for i, ch in enumerate(text):
+        low = ch.lower()
+        if low not in CYR_TO_LAT:
+            result.append(ch)
+            continue
+        lat = CYR_TO_LAT[low]
+        if low == "е":
+            prev = text[i - 1].lower() if i > 0 else ""
+            if i == 0 or not prev.isalpha() or prev in CYR_VOWELS:
+                lat = "ye"
+        result.append(lat.capitalize() if ch.isupper() else lat)
+    return "".join(result)
+
+
 @mcp.tool()
 def convert_latin_to_cyrillic(text: str) -> str:
     """Convert Uzbek Latin text to Cyrillic."""
     return latin_to_cyrillic(text)
+
+
+@mcp.tool()
+def convert_cyrillic_to_latin(text: str) -> str:
+    """Convert Uzbek Cyrillic text to Latin."""
+    return cyrillic_to_latin(text)
 
 
 @mcp.tool()

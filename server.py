@@ -1,3 +1,6 @@
+import json
+import urllib.request
+
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("uz-data-mcp")
@@ -45,6 +48,22 @@ def latin_to_cyrillic(text: str) -> str:
 def convert_latin_to_cyrillic(text: str) -> str:
     """Convert Uzbek Latin text to Cyrillic."""
     return latin_to_cyrillic(text)
+
+
+@mcp.tool()
+def get_currency_rate(currency: str = "USD") -> str:
+    """Get the official Central Bank of Uzbekistan rate for a currency (USD, EUR, RUB...) in UZS."""
+    code = currency.strip().upper()
+    url = f"https://cbu.uz/oz/arkhiv-kursov-valyut/json/{code}/"
+    try:
+        with urllib.request.urlopen(url, timeout=10) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except Exception as e:
+        return f"Error: {e}"
+    if not data:
+        return f"Currency not found: {code}"
+    item = data[0]
+    return f"{item['Nominal']} {item['Ccy']} = {item['Rate']} UZS (date: {item['Date']})"
 
 
 if __name__ == "__main__":

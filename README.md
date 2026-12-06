@@ -1,5 +1,7 @@
 # uz-data-mcp
 
+![Tests](https://github.com/8staff/uz-data-mcp/actions/workflows/main.yml/badge.svg)
+
 MCP server giving AI assistants access to Uzbekistan-related data and tools.
 
 ## Tools
@@ -9,6 +11,9 @@ MCP server giving AI assistants access to Uzbekistan-related data and tools.
 | `convert_latin_to_cyrillic` | Converts Uzbek Latin text to Cyrillic |
 | `convert_cyrillic_to_latin` | Converts Uzbek Cyrillic text to Latin |
 | `get_currency_rate` | Official Central Bank of Uzbekistan exchange rate (USD, EUR, RUB...) |
+| `get_prayer_times` | Today's prayer times for a city (Hanafi Asr, via Aladhan API) |
+
+Note: prayer times use a standard calculation method and may differ by a few minutes from the official Muslim Board of Uzbekistan timetable.
 
 ## Installation
 
@@ -33,15 +38,23 @@ Add the server to your MCP client configuration:
 }
 ```
 
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
+
 ## Roadmap
 
 - [x] Latin to Cyrillic conversion
 - [x] Cyrillic to Latin conversion
 - [x] Currency rates
-- [ ] Prayer times
+- [x] Prayer times
+- [x] Tests for text conversion
 - [ ] Public holidays
 - [ ] Number to words in Uzbek
-- [ ] Tests
+- [ ] Tests for network tools
 
 ## Contributing
 

@@ -59,8 +59,9 @@ pytest
 - [x] Currency rates
 - [x] Prayer times
 - [x] Tests for text, number and holiday logic
+- [x] Tests for network tools (mocked responses)
 - [ ] Religious holidays (Ramazon hayit, Qurbon hayit)
-- [ ] Tests for network tools
+- [ ] Live testing against the real APIs
 
 ## Contributing
 

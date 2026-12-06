@@ -5,6 +5,7 @@ import urllib.request
 
 from mcp.server.fastmcp import FastMCP
 
+from holidays_uz import format_holidays
 from numbers_uz import number_to_words
 
 mcp = FastMCP("uz-data-mcp")
@@ -92,6 +93,17 @@ def convert_number_to_words(number: int) -> str:
     """Convert an integer to Uzbek words, e.g. 123 -> 'bir yuz yigirma uch'."""
     try:
         return number_to_words(number)
+    except ValueError as e:
+        return f"Error: {e}"
+
+
+@mcp.tool()
+def get_public_holidays(year: int = 0) -> str:
+    """Get fixed-date public holidays of Uzbekistan for a year (0 = current year)."""
+    if year == 0:
+        year = datetime.date.today().year
+    try:
+        return format_holidays(year)
     except ValueError as e:
         return f"Error: {e}"
 

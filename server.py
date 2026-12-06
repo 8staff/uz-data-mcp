@@ -5,6 +5,8 @@ import urllib.request
 
 from mcp.server.fastmcp import FastMCP
 
+from numbers_uz import number_to_words
+
 mcp = FastMCP("uz-data-mcp")
 
 SINGLE = {
@@ -83,6 +85,15 @@ def convert_latin_to_cyrillic(text: str) -> str:
 def convert_cyrillic_to_latin(text: str) -> str:
     """Convert Uzbek Cyrillic text to Latin."""
     return cyrillic_to_latin(text)
+
+
+@mcp.tool()
+def convert_number_to_words(number: int) -> str:
+    """Convert an integer to Uzbek words, e.g. 123 -> 'bir yuz yigirma uch'."""
+    try:
+        return number_to_words(number)
+    except ValueError as e:
+        return f"Error: {e}"
 
 
 @mcp.tool()

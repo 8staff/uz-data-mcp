@@ -1,4 +1,6 @@
+import datetime
 import json
+import urllib.parse
 import urllib.request
 
 from mcp.server.fastmcp import FastMCP
@@ -97,6 +99,26 @@ def get_currency_rate(currency: str = "USD") -> str:
         return f"Currency not found: {code}"
     item = data[0]
     return f"{item['Nominal']} {item['Ccy']} = {item['Rate']} UZS (date: {item['Date']})"
+
+
+@mcp.tool()
+def get_prayer_times(city: str = "Tashkent", country: str = "Uzbekistan") -> str:
+    """Get today's prayer times (Hanafi Asr) for a city. Use English names, e.g. Tashkent, Samarkand."""
+    today = datetime.date.today().strftime("%d-%m-%Y")
+    query = urllib.parse.urlencode(
+        {"city": city, "country": country, "method": 3, "school": 1}
+    )
+    url = f"https://api.aladhan.com/v1/timingsByCity/{today}?{query}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "uz-data-mcp"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        timings = data["data"]["timings"]
+    except Exception as e:
+        return f"Error: {e}"
+    names = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]
+    lines = [f"{n}: {timings[n]}" for n in names]
+    return f"Prayer times for {city}, {country} ({today}):\n" + "\n".join(lines)
 
 
 if __name__ == "__main__":
